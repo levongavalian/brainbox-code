@@ -1,0 +1,13 @@
+Brainbox Code 1.0
+
+Thanks for installing Brainbox Code, a fast, quiet text and code editor.
+
+By installing, you agree to use this software at your own risk. It is
+provided "as is", without warranty of any kind.
+
+Brainbox Code bundles open-source components:
+- Electron (MIT)
+- CodeMirror 6 (MIT)
+- Inter, JetBrains Mono and Space Grotesk fonts (SIL Open Font License 1.1)
+
+Your thinking, in code.

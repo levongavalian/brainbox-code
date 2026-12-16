@@ -1,0 +1,262 @@
+{
+  "name": "brainbox-code",
+  "productName": "Brainbox Code",
+  "version": "1.0.0",
+  "description": "Free, open-source code editor for Windows and Linux: a fast, lightweight Sublime Text alternative with Goto Anything-style quick open, command palette, multiple cursors and a minimap.",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "Brainbox",
+    "email": "10428009+levongavalian@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "bundle": "esbuild src/renderer/js/app.js --bundle --format=esm --splitting --outdir=src/renderer/dist --minify --sourcemap=linked --loader:.svg=text --target=chrome130",
+    "watch": "npm run bundle -- --watch",
+    "start": "npm run bundle && electron .",
+    "dist:linux": "npm run bundle && electron-builder --linux --publish never",
+    "dist:win": "npm run bundle && electron-builder --win --publish never",
+    "dist:mac": "npm run bundle && electron-builder --mac --publish never",
+    "postinstall": "node scripts/patch-nsis-for-linux.js"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "homepage": "https://github.com/levongavalian/brainbox-code#readme",
+  "build": {
+    "appId": "code.brainbox.editor",
+    "productName": "Brainbox Code",
+    "copyright": "Copyright © 2026 Brainbox",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/main/**",
+      "src/renderer/index.html",
+      "src/renderer/styles.css",
+      "src/renderer/dist/**",
+      "!src/renderer/dist/**/*.map",
+      "src/renderer/fonts/**",
+      "src/renderer/assets/**",
+      "build/icons/512x512.png",
+      "package.json"
+    ],
+    "asar": true,
+    "fileAssociations": [
+      {
+        "ext": [
+          "txt",
+          "md",
+          "markdown",
+          "js",
+          "mjs",
+          "cjs",
+          "jsx",
+          "ts",
+          "tsx",
+          "json",
+          "css",
+          "scss",
+          "less",
+          "html",
+          "htm",
+          "xml",
+          "yml",
+          "yaml",
+          "toml",
+          "ini",
+          "py",
+          "rb",
+          "rs",
+          "go",
+          "java",
+          "kt",
+          "c",
+          "h",
+          "cpp",
+          "hpp",
+          "cc",
+          "cs",
+          "php",
+          "swift",
+          "sh",
+          "bash",
+          "zsh",
+          "sql",
+          "lua",
+          "r",
+          "dart",
+          "vue",
+          "svelte",
+          "log",
+          "csv",
+          "env",
+          "conf",
+          "cfg"
+        ],
+        "name": "Source file",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "darkModeSupport": true,
+      "minimumSystemVersion": "11.0"
+    },
+    "dmg": {
+      "title": "Brainbox Code",
+      "background": "build/background.png",
+      "icon": "build/icon.png",
+      "iconSize": 112,
+      "window": {
+        "width": 660,
+        "height": 420
+      },
+      "contents": [
+        {
+          "x": 170,
+          "y": 210,
+          "type": "file"
+        },
+        {
+          "x": 490,
+          "y": 210,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Brainbox Code",
+      "runAfterFinish": true,
+      "artifactName": "Brainbox-Code-Setup-${version}-${arch}.${ext}",
+      "include": "build/installer.nsh",
+      "license": "build/license.txt",
+      "buildUniversalInstaller": false
+    },
+    "linux": {
+      "icon": "build/icons",
+      "category": "Development",
+      "synopsis": "A fast, quiet code editor",
+      "description": "Brainbox Code is a fast, quiet text and code editor: tabs, a command palette, multiple cursors and a minimap, with nothing in the way of the code.",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "brainbox-code",
+      "mimeTypes": [
+        "text/plain",
+        "text/markdown",
+        "application/json",
+        "text/x-python",
+        "application/javascript",
+        "text/html",
+        "text/css"
+      ],
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "Brainbox Code",
+          "Keywords": "editor;text;code;"
+        }
+      }
+    },
+    "deb": {
+      "packageCategory": "devel",
+      "maintainer": "Brainbox <10428009+levongavalian@users.noreply.github.com>"
+    },
+    "appImage": {
+      "artifactName": "Brainbox-Code-${version}-${arch}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "levongavalian",
+        "repo": "brainbox-code"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/levongavalian/brainbox-code.git"
+  },
+  "bugs": {
+    "url": "https://github.com/levongavalian/brainbox-code/issues"
+  },
+  "keywords": [
+    "text-editor",
+    "code-editor",
+    "sublime-text-alternative",
+    "electron",
+    "codemirror",
+    "multiple-cursors",
+    "command-palette",
+    "minimap"
+  ]
+}
