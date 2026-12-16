@@ -5,7 +5,7 @@
 # Brainbox Code
 
 **A free, open-source Sublime Text alternative.**
-A fast, quiet text and code editor for Windows and Linux, with quick open, a command palette, multiple cursors and a minimap. No license key, no "please buy" pop-ups.
+A fast, quiet text and code editor for macOS, Windows and Linux, with quick open, a command palette, multiple cursors and a minimap. No license key, no "please buy" pop-ups.
 
 [**Download**](https://github.com/levongavalian/brainbox-code/releases/latest) ·
 [Features](#features) ·
@@ -30,9 +30,10 @@ It is deliberately small. It is not an IDE and it does not try to be VS Code. It
 | Windows 11 on ARM | [Brainbox-Code-Setup-1.0.0-arm64.exe](https://github.com/levongavalian/brainbox-code/releases/latest/download/Brainbox-Code-Setup-1.0.0-arm64.exe) |
 | Linux, any distro (x64) | [Brainbox-Code-1.0.0-x86_64.AppImage](https://github.com/levongavalian/brainbox-code/releases/latest/download/Brainbox-Code-1.0.0-x86_64.AppImage) |
 | Debian, Ubuntu, Mint (x64) | [brainbox-code_1.0.0_amd64.deb](https://github.com/levongavalian/brainbox-code/releases/latest/download/brainbox-code_1.0.0_amd64.deb) |
-| macOS | Not in this release yet. [Build it from source](#build-from-source) on a Mac with `npm run dist:mac`. |
+| macOS, Apple Silicon (M1 and newer) | [Brainbox-Code-1.0.0-arm64.dmg](https://github.com/levongavalian/brainbox-code/releases/latest/download/Brainbox-Code-1.0.0-arm64.dmg) |
+| macOS, Intel | [Brainbox-Code-1.0.0-x64.dmg](https://github.com/levongavalian/brainbox-code/releases/latest/download/Brainbox-Code-1.0.0-x64.dmg) |
 
-The installers are not code-signed yet. On Windows, SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**. For the AppImage, run `chmod +x Brainbox-Code-*.AppImage` first.
+The installers are not code-signed yet. On macOS, right-click the app and choose **Open** the first time. On Windows, SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**. For the AppImage, run `chmod +x Brainbox-Code-*.AppImage` first.
 
 ## Features
 
@@ -67,7 +68,7 @@ For everyday editing, yes. Here is an honest comparison with Sublime Text and th
 | --- | --- | --- | --- | --- | --- |
 | Price | Free | US$99 license | Free | Free | Free |
 | Open source | Yes (MIT) | No | Yes (GPL) | Yes (MIT) | Yes (MIT) |
-| Windows / Linux / macOS | Yes / Yes / from source | Yes / Yes / Yes | Windows only | Yes / Yes / Yes | Yes / Yes / Yes |
+| Windows / Linux / macOS | Yes / Yes / Yes | Yes / Yes / Yes | Windows only | Yes / Yes / Yes | Yes / Yes / Yes |
 | Fuzzy quick open with `@` symbols and `:` line | Yes | Yes | No | Separate shortcuts | Yes |
 | Command palette | Yes | Yes | No | Yes | Yes |
 | Multiple cursors and column selection | Yes | Yes | Yes | Yes | Yes |
@@ -111,8 +112,6 @@ npm run dist:linux   # AppImage and .deb
 ```
 
 Output goes to `release/`. Windows installers can be built on Linux without Wine: `scripts/patch-nsis-for-linux.js` runs after `npm install` and switches electron-builder to its built-in uninstaller reader.
-
-Unsigned macOS builds need right-click, then **Open**, on first launch.
 
 ## Project layout
 
